@@ -1,26 +1,212 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm cream, picked up from the wheat in the hero painting. */
+  --paper: #efe9d5;
+  --background: #f8f5ec;
+  --foreground: #121316;
+  --ink: #2c5a98;
+  --ink-soft: #6f9ccf;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-peach: #ffe1dc;
+  --color-peach-soft: #fff1ee;
+  --color-accent: #ff8273;
+  --color-mist: #f1f4f9;
+  --color-tint: #eaf0fe;
+  --color-navy: #1f2a4d;
+  --color-muted: #8a93a8;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* The dashboard: soft frosted panels on a pale icy-blue field with white glows. */
+.dashboard {
+  --ink: #4f7fe8;
+  --ink-soft: #a9c2f7;
+  color: #1f2a4d;
+  font-family: var(--font-lexend), var(--font-geist-sans), system-ui, sans-serif;
+  background:
+    radial-gradient(55% 45% at 50% 55%, rgb(255 255 255 / 0.85) 0%, rgb(240 247 255 / 0.5) 45%, transparent 75%),
+    radial-gradient(70% 40% at 50% 0%, rgb(196 222 248 / 0.9) 0%, rgb(214 232 250 / 0.5) 45%, transparent 75%),
+    radial-gradient(60% 55% at 0% 100%, rgb(208 228 248 / 0.8) 0%, transparent 70%),
+    radial-gradient(60% 55% at 100% 100%, rgb(208 228 248 / 0.8) 0%, transparent 70%),
+    radial-gradient(45% 40% at 0% 0%, rgb(236 244 253 / 0.9) 0%, transparent 70%),
+    radial-gradient(45% 40% at 100% 0%, rgb(236 244 253 / 0.9) 0%, transparent 70%),
+    linear-gradient(180deg, #d9e8f7 0%, #e8f1fb 40%, #edf4fc 65%, #dbe8f6 100%);
+  overflow-x: clip;
+}
+
+/* The page content: straight on the background, no panel behind it. */
+.sheet {
+  color: #1f2a4d;
+}
+
+/* The headline card: the reference's blue card, warmed by a coral glow. */
+.hero-card {
+  color: #fff;
+  background:
+    radial-gradient(50% 80% at 0% 0%, rgb(140 190 255 / 0.7) 0%, transparent 70%),
+    linear-gradient(120deg, #6fa2ff 0%, #5a88f2 45%, #6b7fea 100%);
+  box-shadow: 0 24px 50px -28px rgb(70 110 230 / 0.7);
+}
+
+/* White cards on the sheet. */
+.tile {
+  background: #fff;
+  box-shadow: 0 12px 30px -20px rgb(70 90 140 / 0.3);
+}
+
+/* The selected item on the frame: a solid white pill. */
+.tile-active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 18px 34px -18px rgb(70 90 140 / 0.45);
+}
+
+.dashboard ::selection {
+  background: rgb(79 127 232 / 0.2);
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Feather the hero painting's edges into the blurred wash behind it. */
+.hero-painting {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 18px 40px -18px rgb(30 45 70 / 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.animate-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+/* A progress bar for work with no known length. */
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate 1.3s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-rise,
+  .animate-indeterminate,
+  .animate-slide-in,
+  .animate-draw {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
